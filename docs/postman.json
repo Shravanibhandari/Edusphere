@@ -1,0 +1,363 @@
+{
+  "info": {
+    "name": "EduSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:6101/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"learner@example.test\", \"password\": \"password123\", \"role\": \"learner\"}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"learner@example.test\", \"password\": \"password123\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courses",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /instructor/courses",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/instructor/courses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Demo\", \"description\": \"Demo course\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /instructor/courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/instructor/courses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /instructor/courses/:id/lessons",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/instructor/courses/1/lessons",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Lesson\", \"content\": \"Example\"}"
+        }
+      }
+    },
+    {
+      "name": "POST /instructor/courses/:id/questions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/instructor/courses/1/questions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"Question\", \"options\": [\"A\", \"B\"], \"correctIndex\": 0}"
+        }
+      }
+    },
+    {
+      "name": "POST /courses/:id/enroll",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/courses/1/enroll",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /my/courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/my/courses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /courses/:id/lessons",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courses/1/lessons",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /lessons/:id/complete",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/lessons/1/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /courses/:id/quiz",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courses/1/quiz",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /courses/:id/quiz/attempts",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/courses/1/quiz/attempts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"answers\": {\"1\": 1}}"
+        }
+      }
+    },
+    {
+      "name": "POST /courses/:id/submissions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/courses/1/submissions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"body\": \"Example submission\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /instructor/courses/:id/submissions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/instructor/courses/1/submissions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /submissions/:id/grade",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/submissions/1/grade",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grade\": 80, \"feedback\": \"Good\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /courses/:id/submission",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courses/1/submission",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /admin/overview",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/overview",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /my/notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/my/notifications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /my/certificates",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/my/certificates",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /courses/:id/certificate",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/courses/1/certificate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /certificates/verify/:code",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/certificates/verify/1",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /instructor/courses/:id/analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/instructor/courses/1/analytics",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ]
+}

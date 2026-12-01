@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: edu, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: edusphere }
+    volumes: [pgdata:/var/lib/postgresql/data, ./db/init.sql:/docker-entrypoint-initdb.d/init.sql]
+    ports: ["127.0.0.1:${PG_PORT}:5432"]
+    healthcheck: { test: ["CMD-SHELL","pg_isready -U edu -d edusphere"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:${REDIS_PORT}:6379"]
+  ai:
+    build: ./ai-service
+    ports: ["127.0.0.1:${AI_PORT}:8000"]
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://edu:${POSTGRES_PASSWORD}@db:5432/edusphere
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      DEMO_ROLE_SIGNUP: ${DEMO_ROLE_SIGNUP:-true}
+      WEB_ORIGIN: http://localhost:${WEB_PORT}
+      AI_URL: http://ai:8000
+      PORT: 6101
+    ports: ["${API_PORT}:6101"]
+    depends_on: { db: { condition: service_healthy } }
+  web:
+    build:
+      context: ./web
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:${API_PORT}" }
+    ports: ["${WEB_PORT}:6100"]
+    depends_on: [api]
+volumes: { pgdata: {} }

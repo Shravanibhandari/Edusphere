@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Manrope:wght@400;600;800&display=swap');
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-snow text-ink font-sans}
+h1,h2{@apply font-serif}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px max(24px,calc((100vw - 1100px)/2));background:white;border-bottom:1px solid #e2e8f0;font-weight:800}.topnav small{display:block;font-size:10px;letter-spacing:2px;color:#64748b}.topnav div{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:16px 0}.metrics>div{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 6px 20px #17255408}.metrics small{display:block;color:#64748b}.metrics strong{font-size:30px;display:block}.action{background:#4338ca;color:white;border-radius:9px;padding:9px 16px;margin:8px 0;font-weight:700}.action:disabled{opacity:.4}article{box-shadow:0 8px 24px #1725540b}header{background:linear-gradient(115deg,#172554,#4338ca)!important}

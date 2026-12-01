@@ -1,0 +1,14 @@
+name: EduSphere checks
+on: [push, pull_request]
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build
+      - run: curl --retry 30 --retry-all-errors --retry-delay 3 --fail http://localhost:6101/health
+      - run: docker compose exec -T api npm run test:cheat
+      - run: docker compose exec -T ai pytest -q
+      - if: always()
+        run: docker compose logs
